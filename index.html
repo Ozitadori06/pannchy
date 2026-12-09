@@ -853,6 +853,11 @@ window.addEventListener('blur',function(){setTimeout(function(){
   function berikut(){i=(i+1)%lagu.length;a.src=lagu[i];putar();}
   b.addEventListener('click',function(){if(a.paused){putar();}else{a.pause();ui(false);}});
   n.addEventListener('click',berikut);
+  /* ikon ikut berubah walau musik dijeda dari luar, mis. oleh Spotify */
+  a.addEventListener('pause',function(){ui(!a.paused)});
+  a.addEventListener('play',function(){ui(true)});
+  /* lepas fokus dari Spotify supaya ketukan berikutnya terdeteksi lagi */
+  [b,n].forEach(function(t){t.addEventListener('click',function(){var f=document.getElementById('spot');if(f)f.blur();window.focus();})});
   a.addEventListener('ended',berikut);
   /* kalau file lagu tidak ketemu: beri tahu di layar & coba lagu berikutnya */
   var gagal=0,tt,toast=document.createElement('div');
